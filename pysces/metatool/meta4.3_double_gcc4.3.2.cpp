@@ -47,6 +47,7 @@
   #include<sys\types.h>  // for time measurment
   #include<sys\timeb.h>
 #else 
+  #include <unistd.h>  // close() for open_unique_tmp
   #define getch() getchar()
 #endif
 
@@ -306,9 +307,9 @@ int my_fscanf_met_names(FILE *s, char* tx)
  *tx='\x0'; fscanf(s,"%s",tx1);
  strcpy(tx0, tx1);
  do{
-   if( strlen(tx)+strlen(tx1)>=TXT && trial==1 ) 
+   if( strlen(tx)+strlen(tx1)+1>=TXT && trial==1 ) 
    {fseek(s, fposition, SEEK_SET); strcpy(tx, static_tx0); trial=2; fscanf(s,"%s",tx0);strcat(tx," ");strcat(tx, tx0);}
-   else if( strlen(tx)+strlen(tx1)>=TXT && trial==2 ) 
+   else if( strlen(tx)+strlen(tx1)+1>=TXT && trial==2 ) 
    {printf("\nMetabolite -> %s <- not found in the stoichiometric equations!\n\nProgram prematurely terminated.\nPlease press ENTER", tx0); getch(); exit(1);}
    else if(!strlen(tx))
     strcat(tx, tx1);
@@ -339,9 +340,9 @@ int longer_name_found(FILE *s, char* static_tx0)
  strcpy(tx, static_tx0);
  strcpy(tx0, tx1);
  do{
-   if( strlen(tx)+strlen(tx1)>=TXT && trial==1 ) 
+   if( strlen(tx)+strlen(tx1)+1>=TXT && trial==1 ) 
    {fseek(s, fposition, SEEK_SET); strcpy(tx, static_tx0); trial=2; fscanf(s,"%s",tx0);strcat(tx," ");strcat(tx, tx0);}
-   else if( strlen(tx)+strlen(tx1)>=TXT && trial==2 )
+   else if( strlen(tx)+strlen(tx1)+1>=TXT && trial==2 )
    {fseek(s, fposition, SEEK_SET); return 0; /* printf("\nMetabolite -> %s <- not found in the stoichiometric equations!\n\nProgram prematurely finished.\nPlease press ENTER", tx0);getch();  fclose(s); exit(1);*/}
    else if(!strlen(tx))
     strcat(tx, tx1);
@@ -370,9 +371,9 @@ int my_fscanf_enz_names(FILE *s, char* tx)
  *tx='\x0'; fscanf(s,"%s",tx1);
  strcpy(tx0, tx1);
  do{
-   if( strlen(tx)+strlen(tx1)>=TXT && trial==1 ) 
+   if( strlen(tx)+strlen(tx1)+1>=TXT && trial==1 ) 
    {fseek(s, fposition, SEEK_SET); strcpy(tx, static_tx0); trial=2; fscanf(s,"%s",tx0);strcat(tx," ");strcat(tx, tx0);}
-   else if( strlen(tx)+strlen(tx1)>=TXT && trial==2 )
+   else if( strlen(tx)+strlen(tx1)+1>=TXT && trial==2 )
    {printf("\nEnzyme name ->%s<- not found in the stoichiometric equations!\n\nProgram prematurely finished.\nPlease press ENTER", tx0); getch(); exit(1);}
    else if(!strlen(tx))
     strcat(tx, tx1);
@@ -1207,7 +1208,7 @@ int read_unit(FILE *fp_in, char *tx) // read syntactical units of the stoichiome
  do{
    do{
      c = fgetc(fp_in);
-     if(c==EOF && tx[i-1]!='.') 
+     if(c==EOF && (i==0 || tx[i-1]!='.')) 
           return -1;
      c1 = fgetc(fp_in); 
      if(c1!=EOF)
@@ -1406,7 +1407,7 @@ int get_metabolites_from_equations (FILE *s)
  char tx[TXT];
  double /*int*/ rs=0;static int a;
 
- do{ fgets(tx, TXT-1, s);
+ do{ if(fgets(tx, TXT-1, s)==NULL) {printf("\"-CAT\" not found.\nProgram prematurely finished. Please press ENTER key "); getch(); exit(1);}
  }while(strcmp(tx, "-CAT\n"));
  fgetc(s); // read only NEWLINE
  
@@ -1575,17 +1576,52 @@ int additional_em(char* fname, struct mat *cb, struct mat *em)
 // the function filter_comment makes it possible to write commentaries
 // at any place into the metatool input file
 // it cuts out the commentaries starting with // to the end of line and all from "/*" to "*/"
+// open_unique_tmp creates the comment-free copy of the input file in the
+// system temp directory (not the current directory) without the mktemp race.
+// *name receives a malloc'd path that the caller frees.
+// The file is also removed at exit, so error paths that call exit() don't leave it behind.
+static char *tmp_cleanup_name = NULL;
+static void remove_tmp_at_exit(void)
+{
+   if(tmp_cleanup_name) remove(tmp_cleanup_name);
+}
+
+static FILE* open_unique_tmp(char **name)
+{
+   FILE *fp = NULL;
+#if (defined DOS || defined _DOS || defined WIN32 || defined _WIN32)
+   char *n = _tempnam(NULL, "mt");
+   if(n) fp = fopen(n, "w+");
+#else
+   const char *dir = getenv("TMPDIR");
+   if(!dir || !*dir) dir = "/tmp";
+   char *n = (char*)malloc(strlen(dir) + sizeof("/metatool_XXXXXX"));
+   if(n)
+   {
+     strcpy(n, dir); strcat(n, "/metatool_XXXXXX");
+     int fd = mkstemp(n);
+     if(fd != -1) { fp = fdopen(fd, "w+"); if(!fp) close(fd); }
+   }
+#endif
+   *name = n;
+   if(fp && n)
+   {
+     tmp_cleanup_name = (char*)malloc(strlen(n)+1);
+     if(tmp_cleanup_name) { strcpy(tmp_cleanup_name, n); atexit(remove_tmp_at_exit); }
+   }
+   return fp;
+}
+
 FILE* filter_comment(FILE *fp_in, char **tmp_file_name)
 {
    /* fname defines the template for the temporary file.  */
-   char fname[] = {"fnXXXXXX"}, *unique_name;
+   char *unique_name;
    FILE *tmp_fp_out;
    int c0=0, c1, c2, c3, c4, schachtel=0; 
    char string[100];
 
    read_comment(fp_in);
-   unique_name = mktemp(fname);
-   tmp_fp_out = fopen(unique_name, "w+");
+   tmp_fp_out = open_unique_tmp(&unique_name);
                 addressed(tmp_fp_out,"temporary file not opened", 1);
 
    do{
@@ -1626,8 +1662,7 @@ FILE* filter_comment(FILE *fp_in, char **tmp_file_name)
       else break;
    }while(1);
    rewind(tmp_fp_out);   
-   *tmp_file_name = (char*) calloc (strlen(unique_name)+1, sizeof(char)); addressed( tmp_file_name, "tmp_file_name not allocated", strlen(unique_name));
-   strcpy( *tmp_file_name, unique_name);
+   *tmp_file_name = unique_name;
    fclose(fp_in);
    return tmp_fp_out;
 } // filter_comment
@@ -3024,15 +3059,7 @@ int main(int argn, char *files_in_out[])
     freemat(unreduced); freemat(unreduced1);
 FINISH:;
     { // delete the temporary metatool input which contains no commentaries
-      char command[101];
-// #if (defined DOS || defined _DOS || defined WIN32 || defined _WIN32 || !defined sun)
-#if (defined DOS || defined _DOS || defined WIN32 || defined _WIN32) // BGOLI###
-      strcpy(command, "del ");
-#else
-      strcpy(command, "rm ");
-#endif
-      strcat( command, tmp_file_name );
-      if(src!=fp1) system( command );
+      if(src!=fp1) remove(tmp_file_name);  // src was closed after reading the input
       if(tmp_file_name) free(tmp_file_name);
     }
     time(&finish);
