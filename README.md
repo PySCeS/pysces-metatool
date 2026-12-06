@@ -5,7 +5,40 @@ Metatool and bindings for use with PySCeS - adds elementary mode analysis. The M
 
 Brett G. Olivier, Amsterdam 2017.
 
+Installation
+------------
+
+pysces-metatool builds two standalone programs, `meta43_int` and
+`meta43_double`, and installs them in the `pysces_metatool` package.
+PySCeS finds them there when you call `mod.doEModes()`.
+
+Building needs a C++ compiler (GCC or Clang on Linux and macOS). The
+build itself uses [meson-python](https://mesonbuild.com/meson-python/),
+which pip installs automatically. From a clone of this repository:
+
+    pip install .
+
+To check where the programs were installed:
+
+    python -c "import pysces_metatool as m; print(m.get_binary_path('int'), m.get_binary_path('double'))"
+
+### Upgrading from pysces-metatool 0.7.x
+
+Older versions copied the programs into PySCeS's own folder
+(`site-packages/pysces/metatool`). Upgrading with pip removes them:
+
+    pip install -U .
+
+Versions installed with `python setup.py install` left no record that pip
+can use to uninstall them. If pip reports that it cannot uninstall
+pysces-metatool, install over the old version instead:
+
+    pip install --ignore-installed --no-deps .
+
+(`--no-deps` stops pip from also reinstalling PySCeS and its dependencies.)
+
 PySCeS
+------
 ------
 
 The official code repository (http://github.com/PySCeS) of The Python Simulator for Cellular Systems: PySCeS project.
