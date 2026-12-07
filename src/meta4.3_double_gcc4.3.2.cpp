@@ -42,14 +42,16 @@
 
 #if (defined DOS || defined _DOS || defined WIN32 || defined _WIN32)
   #include <io.h>
-  #include <conio.h>
   #include <malloc.h>
   #include<sys\types.h>  // for time measurment
   #include<sys\timeb.h>
 #else 
   #include <unistd.h>  // close() for open_unique_tmp
-  #define getch() getchar()
 #endif
+// Error messages wait for ENTER. conio's getch() on Windows reads the console,
+// not stdin, so without a console (as in CI) it blocks forever;
+// getchar() returns at the end of stdin, on all platforms.
+#define getch() getchar()
 
 #ifndef _MAX_PATH
  #define _MAX_PATH 256
