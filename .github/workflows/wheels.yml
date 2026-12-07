@@ -27,7 +27,7 @@ jobs:
         os: [ubuntu-latest, windows-latest, windows-11-arm, macos-15-intel, macos-latest]
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Build wheel
         uses: pypa/cibuildwheel@v4.3.5
@@ -44,7 +44,7 @@ jobs:
       # outside the checkout so that the installed package is imported.
       # --no-deps: the pysces>=1.3.0dev0 requirement cannot be met from PyPI
       # yet, so only the binary tests run; the PySCeS tests skip.
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
@@ -55,7 +55,7 @@ jobs:
           python -m pip install --no-deps wheelhouse/*.whl
           cd "$RUNNER_TEMP" && python -m pytest --pyargs pysces_metatool -v
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         if: ${{ !cancelled() }}
         with:
           python-version: '3.x'
@@ -68,7 +68,7 @@ jobs:
           python -m pip install --no-deps wheelhouse/*.whl
           cd "$RUNNER_TEMP" && python -m pytest --pyargs pysces_metatool -v
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: wheel-${{ matrix.os }}
           path: ./wheelhouse/*.whl
@@ -77,12 +77,12 @@ jobs:
     name: Source distribution
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Build sdist
         run: pipx run build --sdist
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: sdist
           path: ./dist/*.tar.gz
@@ -92,11 +92,11 @@ jobs:
     needs: build_sdist
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: sdist
           path: dist
