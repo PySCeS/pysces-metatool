@@ -1,0 +1,21 @@
+ enzymes
+# in ()
+ indicates # of enzymes used by the elementary mode
+ 1: ( 4)
+  -R2 R3 -R4 R5 
+  reversible
+
+ 2: ( 4)
+  R1 R2 R4 R0 
+  irreversible
+
+ 3: ( 4)
+  R1 R3 R5 R0 
+  irreversible
+
+ overall reaction
+ 1:	x5 = x6
+ 2:	x0 = x5
+ 3:	x0 = x6
+The elementary mode 3 is additional to the convex basis.
+

@@ -45,7 +45,7 @@ def get_binary_path(kind='double'):
         name = _BINARIES[kind]
     except KeyError:
         raise ValueError(
-            f"kind must be one of {sorted(_BINARIES)}, not {kind!r}"
+            f'kind must be one of {sorted(_BINARIES)}, not {kind!r}'
         ) from None
     if sys.platform == 'win32':
         name += '.exe'

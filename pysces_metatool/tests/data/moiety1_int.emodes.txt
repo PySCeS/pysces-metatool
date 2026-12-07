@@ -1,0 +1,12 @@
+ enzymes
+# in () indicates # of enzymes used by the elementary mode
+# in []
+ indicates the diagonal block of the kernel matrix to which the elementary mode belongs
+ 1: ( 7) [bl 1]
+  R1 R2 R3 R4 R5 R6 R7 
+  reversible
+
+ overall reaction
+ 1:	x5 + x2 + x1 = x4 + x3 + x0
+The elementary modes ARE EQUAL to convex basis.
+

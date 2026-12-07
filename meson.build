@@ -38,3 +38,11 @@ py.install_sources(
   'pysces_metatool/readme.txt',
   subdir: 'pysces_metatool',
 )
+
+# Tests and their reference data: pytest --pyargs pysces_metatool
+install_subdir(
+  'pysces_metatool/tests',
+  install_dir: install_dir,
+  exclude_directories: ['__pycache__'],
+  install_tag: 'tests',
+)

@@ -1,0 +1,22 @@
+-ENZREV
+R1 R2 R3 R4 R5 
+
+-ENZIRREV
+R0 
+
+-METINT
+s1 s2 s3 s4 
+
+-METEXT
+x6 x5 x0 
+
+-CAT
+R0 : x0 = s1 .
+R1 : s1 = s2 .
+R2 : s2 = s3 .
+R3 : s2 = s4 .
+R4 : s3 = x5 .
+R5 : s4 = x6 .
+
+
+
