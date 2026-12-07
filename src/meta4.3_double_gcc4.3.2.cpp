@@ -1552,10 +1552,20 @@ int additional_em(char* fname, struct mat *cb, struct mat *em)
 // system temp directory (not the current directory) without the mktemp race.
 // *name receives a malloc'd path that the caller frees.
 // The file is also removed at exit, so error paths that call exit() don't leave it behind.
+// The handler closes the stream first: Windows can't remove a file that is still open,
+// and atexit handlers run before exit() closes the stdio streams.
 static char *tmp_cleanup_name = NULL;
+static FILE *tmp_cleanup_fp = NULL;
 static void remove_tmp_at_exit(void)
 {
+   if(tmp_cleanup_fp) { fclose(tmp_cleanup_fp); tmp_cleanup_fp = NULL; }
    if(tmp_cleanup_name) remove(tmp_cleanup_name);
+}
+
+static void close_tmp(FILE *fp)
+{
+   if(fp == tmp_cleanup_fp) tmp_cleanup_fp = NULL;
+   fclose(fp);
 }
 
 static FILE* open_unique_tmp(char **name)
@@ -1579,7 +1589,7 @@ static FILE* open_unique_tmp(char **name)
    if(fp && n)
    {
      tmp_cleanup_name = (char*)malloc(strlen(n)+1);
-     if(tmp_cleanup_name) { strcpy(tmp_cleanup_name, n); atexit(remove_tmp_at_exit); }
+     if(tmp_cleanup_name) { strcpy(tmp_cleanup_name, n); tmp_cleanup_fp = fp; atexit(remove_tmp_at_exit); }
    }
    return fp;
 }
@@ -2867,7 +2877,7 @@ int main(int argn, char *files_in_out[])
     // print_met_list(metlist); // for control
     // print_met_list(enzlist); // for control
     n=cutnex(nex,met);
-    fclose (src);
+    close_tmp(src);
     fout=fopen(f[2],"w"); if(!fout){perror("fout-error "), printf("%s", f[2]); getch(); exit(1);}
     fprintf (fout,"METATOOL OUTPUT (double) Version 4.3 (25 October 2002) %s\n\n", f[0]);
     fprintf(fout, "INPUT FILE: %s\n\n", f[1]);
