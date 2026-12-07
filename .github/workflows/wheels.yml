@@ -2,9 +2,7 @@ name: Build and test
 
 on:
   push:
-    # modernise-build: temporary, to run the workflow before it is on main
-    # (workflow_dispatch only works for workflows on the default branch).
-    branches: [main, modernise-build]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
