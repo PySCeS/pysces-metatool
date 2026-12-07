@@ -251,50 +251,20 @@ void fout_branches (FILE *fout, struct enc *metlist)
   fprintf(fout, "\n");
 } // fout_branches 
 
-// format formatstring for double numbers
+// format formatstring for double numbers: "%" without a field width, which
+// the callers complete to "%lg ". The original derived a width from the
+// largest number of integer digits, wrote it with gcvt() and cut off the last
+// character to drop a trailing ".". glibc's gcvt() writes no ".", so the cut
+// removed the width itself; only Windows (_gcvt() gives "2.") padded the
+// numbers. All platforms now print what Linux and macOS always did.
 int formatting( char *format, long_double **ptab, int rn, int cn )
 {
-  #ifdef sun
-    char ns[1250]={"11.11"};
-    long_double hd=0;
-    char *pchar=NULL;
-  #endif
-  char *number_string=NULL;
-  char string[1250]={"222.222"};
-  int i, j, max=0;
-  long_double num=0;
-  int dec=0, sign=0, ndig = 7;
+  int i, j;
 
-  /* a negative number */
   for( i=0; i<rn; i++ )
-  {
     for( j=0; j<cn; j++ )
-    {
-     if(*((*(ptab+i))+j) == (int)-0.0 ) *((*(ptab+i))+j)=(int)0.0; // for deleting minus sign
-     num = (long_double) (*(*(ptab+i)+j));
-#ifdef sun
-    fconvert(num, 0, &dec, &sign, ns ); // &ns[0] );
-    // printf("\nrn%d cn%d num=%lf ns = %s dec = %d sign=%d", rn, cn, num, ns, dec, sign); getch();
-#else
-     number_string = fcvt((double/*FM 18.09.2000*/)num, ndig, &dec, &sign);
-#endif
-     max = ( ((dec+sign) > max) ? (dec+sign) : max );
-    }
-  }
+      if(*((*(ptab+i))+j) == (int)-0.0 ) *((*(ptab+i))+j)=(int)0.0; // for deleting minus sign
   strcpy( format, "%" );
-  // itoa(max, string, 10 ); // itoa is not available at UNIX machines
-#ifdef sun
-  hd = (int)max;
-  pchar = gconvert(hd, 24, 1, string );
-  strcpy( string, pchar );
-#else
-  gcvt(max, 24, string);
-#endif
-
-  strcat( format, string );
-  // strcat( format, "0lf " ); // No full stop for Microsoft C !!!! Only god knows why !!!
-  // printf("Formatstring = %s", format ); // i=getchar();
-  format[strlen(format)-1]='\x0';
   return 0;
 } // formatting
 
