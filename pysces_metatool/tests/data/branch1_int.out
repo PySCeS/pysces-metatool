@@ -1,6 +1,6 @@
-METATOOL OUTPUT (int) Version 4.3 (25 October 2002) /tmp/claude-1000/s/905416976262/scratchpad/step1/int/metatool/meta43_int
+METATOOL OUTPUT (int) Version 4.3 (25 October 2002) meta43_int
 
-INPUT FILE: /tmp/claude-1000/s/905416976262/scratchpad/step1/work/pysces_test_branch1_int/pysces_metatool.dat
+INPUT FILE: branch1.in
 
 INTERNAL METABOLITES: 4
 EXTERNAL METABOLITES: 3

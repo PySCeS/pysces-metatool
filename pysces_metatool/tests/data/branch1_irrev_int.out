@@ -1,6 +1,6 @@
-METATOOL OUTPUT (int) Version 4.3 (25 October 2002) /home/jr/.virtualenvs/pydev314/lib/python3.14/site-packages/pysces_metatool/meta43_int
+METATOOL OUTPUT (int) Version 4.3 (25 October 2002) meta43_int
 
-INPUT FILE: /tmp/claude-1000/s/945091393577/scratchpad/irrev/w_new_int/pysces_metatool.dat
+INPUT FILE: branch1_irrev.in
 
 INTERNAL METABOLITES: 4
 EXTERNAL METABOLITES: 3

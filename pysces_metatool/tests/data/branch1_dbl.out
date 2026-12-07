@@ -1,6 +1,6 @@
-METATOOL OUTPUT (double) Version 4.3 (25 October 2002) /tmp/claude-1000/s/905416976262/scratchpad/step1/dbl/metatool/meta43_double
+METATOOL OUTPUT (double) Version 4.3 (25 October 2002) meta43_double
 
-INPUT FILE: /tmp/claude-1000/s/905416976262/scratchpad/step1/work/pysces_test_branch1_dbl/pysces_metatool.dat
+INPUT FILE: branch1.in
 
 INTERNAL METABOLITES: 4
 EXTERNAL METABOLITES: 3
