@@ -1,0 +1,137 @@
+METATOOL OUTPUT (double) Version 4.3 (25 October 2002) meta43_double
+
+INPUT FILE: moiety1.in
+
+INTERNAL METABOLITES: 10
+EXTERNAL METABOLITES: 6
+REACTIONS: 7
+
+  2 int      s4
+  2 int      s9
+  2 int      s5
+  2 int      s3
+  2 int      s7
+  2 int      s2
+  2 int      s0
+  2 int      s1
+  2 int      s6
+  2 int      s8
+  1 external x2
+  1 external x3
+  1 external x5
+  1 external x4
+  1 external x1
+  1 external x0
+ 16 metabolites,  26 is the summarized frequency
+
+edges	frequency of nodes
+  1	  6
+  2	 10
+freq_of_nodes = 6.0000 * edges^(+0.7370)
+correlation coefficient not calculable.
+
+STOICHIOMETRIC MATRIX
+ 
+ matrix dimension r10 x c7
+-1 0 0 0 1 0 0 
+1 -1 0 0 0 0 0 
+1 0 0 0 -1 0 0 
+0 -1 0 1 0 0 0 
+0 1 -1 0 0 0 0 
+0 1 0 -1 0 0 0 
+0 0 -1 0 0 1 0 
+0 0 1 0 0 -1 0 
+0 0 0 1 -1 0 0 
+0 0 0 0 0 1 -1 
+The following line indicates reversible (0) and irreversible reactions (1)
+ 0  0  0  0  0  0  0 
+rows and columns are sorted as declared in the inputfile
+
+KERNEL
+ 
+ matrix dimension r1 x c7
+1 1 1 1 1 1 1 
+7 reactions (columns) are sorted in the same order as in the ENZREV ENZIRREV section.
+
+ enzymes
+
+ 1:	 R1 R2 R3 R4 R5 R6 R7 reversible
+
+ overall reaction
+
+ 1:	x5 + x2 + x1 = x4 + x3 + x0
+
+SUBSETS OF REACTIONS
+ 
+ matrix dimension r1 x c7
+1 1 1 1 1 1 1 
+7 reactions (columns) are sorted in the same order as in the ENZREV ENZIRREV section.
+
+ enzymes
+
+ 1:	 R1 R2 R3 R4 R5 R6 R7 reversible
+
+ overall reaction
+
+ 1:	x5 + x2 + x1 = x4 + x3 + x0
+
+REDUCED SYSTEM with 10 branch point metabolites in 1 reactions (columns)
+The following line indicates reversible (0) and irreversible reactions (1)
+ 0 
+
+-> Branch metabolites are : 
+met                 	cons	built	reactions
+
+-> No branch metabolites are : 
+met                 	cons	built	reactions
+s4                  	1	1	2	rr
+s9                  	1	1	2	rr
+s5                  	1	1	2	rr
+s3                  	1	1	2	rr
+s7                  	1	1	2	rr
+s2                  	1	1	2	rr
+s0                  	1	1	2	rr
+s1                  	1	1	2	rr
+s6                  	1	1	2	rr
+s8                  	1	1	2	rr
+
+CONVEX BASIS
+ 
+ matrix dimension r1 x c7
+1 1 1 1 1 1 1 
+
+ enzymes
+
+ 1:	 R1 R2 R3 R4 R5 R6 R7 reversible
+
+ overall reaction
+
+ 1:	x5 + x2 + x1 = x4 + x3 + x0
+
+CONSERVATION RELATIONS
+ 
+ matrix dimension r4 x c10
+1 0 1 0 0 0 0 0 0 0 
+0 0 0 1 0 1 0 0 0 0 
+0 0 0 0 0 0 1 1 0 0 
+1 1 0 -1 0 0 0 0 1 0 
+ 1 :	s4 + s5 = const
+ 2 :	s3 + s2 = const
+ 3 :	s0 + s1 = const
+ 4 :	s4 + s9 - s3 + s6 = const
+
+ELEMENTARY MODES
+ 
+ matrix dimension r1 x c7
+1 1 1 1 1 1 1 
+7 reactions (columns) are sorted in the same order as in the ENZREV ENZIRREV section.
+
+ enzymes
+# in () indicates # of enzymes used by the elementary mode
+ 1: ( 7)  R1 R2 R3 R4 R5 R6 R7 reversible
+
+ overall reaction
+
+ 1:	x5 + x2 + x1 = x4 + x3 + x0
+
+The elementary mode/s is/are equal to convex basis.

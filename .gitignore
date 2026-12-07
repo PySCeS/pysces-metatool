@@ -90,3 +90,7 @@ ENV/
 
 # IDE
 .idea/
+
+# meson build directories
+builddir/
+.mesonpy-*/
