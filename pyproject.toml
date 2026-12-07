@@ -40,3 +40,12 @@ classifiers = [
 homepage = 'https://pysces.github.io'
 source = 'https://github.com/PySCeS/pysces-metatool'
 tracker = 'https://github.com/PySCeS/pysces-metatool/issues'
+
+# The wheels hold standalone executables only, so one Python per platform is
+# built; CI retags each wheel to py3-none-<platform> (see
+# .github/workflows/wheels.yml). Tests run in CI after the retag, not here.
+[tool.cibuildwheel]
+build = 'cp312-*'
+archs = 'auto64'
+skip = '*musllinux*'
+build-verbosity = 1

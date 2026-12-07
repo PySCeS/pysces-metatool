@@ -4,11 +4,14 @@ import contextlib
 import io
 import os
 
-import pysces
 import pytest
-from pysces.PyscesLink import METATOOLlink
 
 import pysces_metatool
+
+# Skip this module when PySCeS is not installed: CI tests the wheels
+# without it, as pysces>=1.3.0dev0 is not on PyPI yet.
+pysces = pytest.importorskip('pysces')
+METATOOLlink = pytest.importorskip('pysces.PyscesLink').METATOOLlink
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')
 MODELS = ['branch1', 'moiety1', 'branch1_irrev']

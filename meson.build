@@ -4,6 +4,9 @@ project(
   version: '0.8.0',
   license: 'BSD-2-Clause',
   meson_version: '>= 1.2.3',
+  # MSVC: link the C++ runtime statically, so the executables run without
+  # the Visual C++ Redistributable. Ignored by other compilers.
+  default_options: ['b_vscrt=mt'],
 )
 
 py = import('python').find_installation(pure: false)
